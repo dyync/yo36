@@ -1,3 +1,4 @@
+for this code:
 import uvicorn
 import redis.asyncio as redis
 import time
@@ -5,7 +6,7 @@ from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import JSONResponse, FileResponse
 from datetime import datetime
 import os
-from diffusers import StableDiffusionPipeline
+from diffusers import DiffusionPipeline
 import torch
 import logging
 import re
@@ -26,13 +27,15 @@ def load_model(model_id, device, dtype):
         global current_model
         print(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] [START] [load_model] trying to load model: {model_id}')
         
-        if current_model is None:
-            current_model = StableDiffusionPipeline.from_pretrained(
-                model_id,
-                torch_dtype=dtype,
-                use_safetensors=True
+        # if current_model is None:
+        #     current_model = StableDiffusionPipeline.from_pretrained(
+        #         model_id,
+        #         torch_dtype=dtype,
+        #         use_safetensors=True
+        #     ).to(device)
+            current_model = DiffusionPipeline.from_pretrained(
+                "stabilityai/stable-diffusion-2"
             ).to(device)
-            
         print(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] [START] [load_model] [success] Model loaded!')
     except Exception as e:
         print(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] [START] [load_model] [error] Failed to load model: {e}')
